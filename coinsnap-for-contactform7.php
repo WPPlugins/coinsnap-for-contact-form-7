@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:     Coinsnap for Contact Form 7-plugin
+ * Plugin Name:     Bitcoin Payment for Contact Form 7
  * Plugin URI:      https://www.coinsnap.io
- * Description:     Provides a <a href="https://coinsnap.io">Coinsnap</a>  - Bitcoin + Lightning Payment Gateway for Contact Form 7.
- * Version:         1.0.2
+ * Description:     With this Bitcoin payment plugin for Contact Form 7 you can now offer products, downloads, bookings or get donations in Bitcoin right in your forms!
+ * Version:         1.0.3
  * Author:          Coinsnap
  * Author URI:      https://coinsnap.io/
  * Text Domain:     coinsnap-for-contactform7
@@ -11,7 +11,7 @@
  * Requires PHP:    7.4
  * Tested up to:    6.7.1
  * Requires at least: 6.2
- * CF7 tested up to: 6.0.1
+ * CF7 tested up to: 6.0.3
  * License:         GPL2
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 if(!defined( 'COINSNAPCF7_REFERRAL_CODE' )){define( 'COINSNAPCF7_REFERRAL_CODE', 'D19827' );}
-if(!defined( 'COINSNAPCF7_VERSION' )){define( 'COINSNAPCF7_VERSION', '1.0.2' );}
+if(!defined( 'COINSNAPCF7_VERSION' )){define( 'COINSNAPCF7_VERSION', '1.0.3' );}
 add_action( 'init', array( 'cf7_coinsnap', 'load' ), 5 );
 if(!defined( 'WPCF7_LOAD_JS' )){define( 'WPCF7_LOAD_JS', false );}
 register_activation_hook( __FILE__, "coinsnapcf7_activate" );
