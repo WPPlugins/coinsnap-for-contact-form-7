@@ -1,17 +1,18 @@
 <?php
 /**
  * Plugin Name:     Bitcoin Payment for Contact Form 7
- * Plugin URI:      https://www.coinsnap.io
+ * Plugin URI:      https://coinsnap.io/coinsnap-for-contact-form-7-plugin/
  * Description:     With this Bitcoin payment plugin for Contact Form 7 you can now offer products, downloads, bookings or get donations in Bitcoin right in your forms!
- * Version:         1.0.3
+ * Version:         1.0.4
  * Author:          Coinsnap
  * Author URI:      https://coinsnap.io/
- * Text Domain:     coinsnap-for-contactform7
+ * Text Domain:     coinsnap-for-contact-form-7
  * Domain Path:     /languages
  * Requires PHP:    7.4
- * Tested up to:    6.7.1
+ * Tested up to:    6.7
+ * Requires Plugins: contact-form-7
  * Requires at least: 6.2
- * CF7 tested up to: 6.0.3
+ * CF7 tested up to: 6.0.4
  * License:         GPL2
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -20,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 if(!defined( 'COINSNAPCF7_REFERRAL_CODE' )){define( 'COINSNAPCF7_REFERRAL_CODE', 'D19827' );}
-if(!defined( 'COINSNAPCF7_VERSION' )){define( 'COINSNAPCF7_VERSION', '1.0.3' );}
+if(!defined( 'COINSNAPCF7_VERSION' )){define( 'COINSNAPCF7_VERSION', '1.0.4' );}
 add_action( 'init', array( 'cf7_coinsnap', 'load' ), 5 );
 if(!defined( 'WPCF7_LOAD_JS' )){define( 'WPCF7_LOAD_JS', false );}
 register_activation_hook( __FILE__, "coinsnapcf7_activate" );
@@ -79,7 +80,7 @@ add_action('admin_init', 'coinsnapcf7_check_contact_form_7_dependency');
 
 function coinsnapcf7_dependency_notice() {?>
   <div class="notice notice-error">
-    <p><?php esc_html_e('Coinsnap for Contact Form 7 plugin requires Contact Form 7 to be installed and activated.', 'coinsnap-for-contactform7'); ?></p>
+    <p><?php esc_html_e('Coinsnap for Contact Form 7 plugin requires Contact Form 7 to be installed and activated.', 'coinsnap-for-contact-form-7'); ?></p>
   </div><?php
 }
 
