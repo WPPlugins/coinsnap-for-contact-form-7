@@ -5,7 +5,6 @@ namespace Coinsnap\Client;
 if (!defined('ABSPATH')) {
     exit;
 }
-header('Access-Control-Allow-Origin: *');
 
 use Coinsnap\Result\InvoicePaymentMethod;
 use Coinsnap\Util\PreciseNumber;
@@ -34,16 +33,21 @@ class Invoice extends AbstractClient{
             'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0',
             'Accept:' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
             'Accept-Language' => 'en-US,en;q=0.9',
+            'Accept-Encoding' => 'gzip, deflate, br, zstd',
             'Connection' => 'keep-alive',
             'Priority' => 'u=0, i',
         ];
         $method = 'GET';
-        $code = 1000;
-        
-        while($code > 399){
-            if($code !== 1000){ sleep(2); }
+        // At most 3 tries, so a rate-limited or failing rates API can't hang a form submission.
+        for ($attempt = 1; $attempt <= 3; $attempt++) {
             $response = $this->getHttpClient()->request($method, $url, $headers);
-            $code = (int)$response->getStatus();
+            if ((int) $response->getStatus() < 400) {
+                break;
+            }
+            if ($attempt === 3) {
+                return array('result' => false, 'error' => 'ratesListError');
+            }
+            sleep(1);
         }
         
         $body = json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR);        
@@ -53,7 +57,7 @@ class Invoice extends AbstractClient{
             return array('result' => false, 'error' => 'ratesLoadingError ('.(int)$response->getStatus().')');
         }*/
         
-        if (count($body)<1 || !isset($body['rates'])){
+        if (!is_array($body) || !isset($body['rates'])){
             return array('result' => false, 'error' => 'ratesListError');
         }
     
@@ -62,6 +66,10 @@ class Invoice extends AbstractClient{
     
     public function checkPaymentData($amount,$currency,$provider = 'coinsnap',$mode = 'invoice'): array {
         
+        // Coinsnap converts the amount itself, so its check needs no exchange rates:
+        // a rates service that is down or rate-limited must not block Coinsnap payments.
+        $rate = null;
+        if($provider !== 'coinsnap'){
         if(defined('COINSNAP_CURRENCY_RATES')){
             $btcPayCurrencies = COINSNAP_CURRENCY_RATES;
         }
@@ -79,6 +87,7 @@ class Invoice extends AbstractClient{
             }
             
             $rate = 1/$btcPayCurrencies['data'][strtolower($currency)]['value'];
+        }
                 
         
         if($provider === 'bitcoin' || $provider === 'lightning'){
